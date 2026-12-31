@@ -28,7 +28,7 @@ Hace falta Docker, VS Code con la extensión Dev Containers, y Git.
 
 ## Validar las fechas
 
-De los 444 hechos iniciales, 443 están en `verificado`: sus fechas se cotejaron con Wikipedia. Queda en `borrador` el 36 (Uruk), porque la fuente no fija el año. Los resúmenes no pasaron por ese cotejo completo.
+De los 944 hechos, 443 están en `verificado`: sus fechas se cotejaron con Wikipedia. Los otros 501 están en `borrador`: el 36 (Uruk), porque la fuente no fija el año, y del 445 al 944, agregados después, con un artículo de Wikipedia que respalda la fecha pero sin revisión de Iván. Los resúmenes no pasaron por ese cotejo completo.
 
 Para los hechos nuevos:
 
