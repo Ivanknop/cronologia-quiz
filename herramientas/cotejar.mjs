@@ -14,7 +14,7 @@ const pausa = ms => new Promise(r => setTimeout(r, ms));
 async function api(params, intentos = 3) {
   const url = 'https://www.wikidata.org/w/api.php?' + new URLSearchParams({ format: 'json', maxlag: '5', ...params });
   for (let i = 1; ; i++) {
-    const r = await fetch(url, { headers: { 'user-agent': 'cronologia-universal/0.1 (juego educativo; cotejo de fechas)' } });
+    const r = await fetch(url, { headers: { 'user-agent': 'cronologia-quiz/0.1 (juego educativo; cotejo de fechas)' } });
     const d = r.ok ? await r.json() : null;
     if (d && !d.error) return d;
     if (i >= intentos) throw new Error(d?.error?.info ?? 'HTTP ' + r.status);

@@ -1,15 +1,28 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Cronología Quiz</title>
-<meta name="claude:search" content="Juego de historia en español: el jugador arrastra hechos históricos sobre una línea del tiempo hasta dejarlos en orden cronológico. Se elige la época y se ordenan diez hechos; un primer análisis gratis marca aciertos y errores, después se puede pedir pista a cambio de segundos, y el análisis final da un puntaje por orden y tiempo. Tiene el aspecto de una enciclopedia ilustrada del siglo XIX. Quiz de línea de tiempo, trivia de historia.">
+<meta name="description" content="Ordená diez hechos de la historia en una línea del tiempo. Un juego en español, con historia mundial, latinoamericana y argentina.">
+<meta name="theme-color" content="#17382c">
+<!-- La dirección de og:url y og:image sale de "homepage" en package.json: cambiala ahí y corré npm run direccion -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cronología Quiz">
+<meta property="og:description" content="¿Podés ordenar diez hechos de la historia? Arrastralos a su lugar en la línea del tiempo.">
+<meta property="og:url" content="https://cronologia-quiz.tu-subdominio.workers.dev/">
+<meta property="og:image" content="https://cronologia-quiz.tu-subdominio.workers.dev/medios/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una biblioteca antigua con columnas y estantes llenos de rollos">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="estilos.css">
 </head><body>
 
 <main id="portada" class="hoja"><div class="marco">
 <h1>Cronología Quiz</h1>
-<p class="sub">Ordena los hechos más importantes de la Historia de la Humanidad</p>
+<p class="sub">Ordená los hechos más importantes de la Historia de la Humanidad</p>
 <svg class="lamina" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Grabado con una pirámide, un templo griego, una pirámide escalonada, una catedral y una locomotora">
 <defs>
 <pattern id="a" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6" stroke="#1c1610" stroke-width=".8"/></pattern>
@@ -36,16 +49,16 @@
 </svg>
 <div class="sala" role="img" aria-label="Sala de una biblioteca antigua, con un ventanal y estanterías de libros"></div>
 <form id="ajustes">
-<fieldset><legend>Elige en qué época jugar</legend><div class="ops" id="epocas"></div></fieldset>
+<fieldset><legend>Elegí en qué época jugar</legend><div class="ops" id="epocas"></div></fieldset>
 <button class="boton" id="comenzar">Comenzar</button>
 <p id="record"></p>
 </form>
 <details class="reglas"><summary>Cómo se juega</summary><div>
 <p><b>El orden.</b> Arrastrá cada hecho a su lugar: arriba el más antiguo, abajo el más reciente. Nada se evalúa hasta que toques <i>Analizar</i>.</p>
 <p><b>Dos análisis.</b> El primero es gratis: lo que está en su lugar queda en verde y fijo, y lo que no, en rojo para que lo corrijas. El segundo es el definitivo.</p>
-<p><b>La pista.</b> Se habilita después del primer análisis. Vuelve a señalar qué está en su lugar y qué no, y cada una suma 10 segundos.</p>
-<p><b>El puntaje.</b> Cada hecho acertado en el primer análisis vale 100; después, 75, o 50 si ya usaste una pista. Además hay 600 puntos por tiempo: perdés 5 por segundo y cobrás según tus aciertos, así que con 8 de 10 te llevás el 80 %.</p>
-<p><b>Para saber más.</b> Al terminar, tocá cualquier hecho y vas a ver dónde ocurrió y un breve resumen.</p>
+<p><b>La pista.</b> Se habilita después del primer análisis. Vuelve a señalar qué está en su lugar y qué no, y cada una resta 50 puntos y suma 10 segundos.</p>
+<p><b>El puntaje.</b> Cada hecho acertado en el primer análisis vale 100; después, 75, o 50 si ya usaste una pista. Además hay 600 puntos por tiempo: perdés 5 por segundo y cobrás según tus aciertos, así que con 8 de 10 te llevás el 80 %. Si acertás los 10 en el primer análisis, sumás otros 500.</p>
+<p><b>Para saber más.</b> Al terminar, tocá cualquier hecho y vas a ver dónde ocurrió, un breve resumen y la fuente de la fecha, si está cargada.</p>
 <p><b>Las fechas.</b> Están cotejadas con Wikipedia. Las que llevan "c." son aproximadas.</p>
 </div></details></div></main>
 
@@ -56,6 +69,7 @@
 <p id="aviso" role="status" hidden></p>
 <button id="ver" class="boton claro" type="button" hidden></button>
 <p id="leer" hidden>Tocá un hecho para ver el lugar y un resumen</p>
+<div id="leyenda" role="group" aria-label="Colores de las fichas"></div>
 <div class="extremo">Más antiguo</div><ol id="linea"></ol><div class="extremo">Más reciente</div>
 </main>
 <footer id="pie"><div class="hoja"><button id="pista" class="boton claro" type="button">Pista</button><button id="analizar" class="boton" type="button">Analizar</button></div></footer>

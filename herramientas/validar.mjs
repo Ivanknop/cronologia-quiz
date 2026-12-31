@@ -5,6 +5,8 @@ import { REGIONES, REPARTO, eraDe } from '../public/js/logica.js';
 const CATEGORIAS = ['politica', 'guerra', 'economia', 'sociedad', 'cultura', 'ciencia'];
 const ESTADOS = ['borrador', 'verificado', 'dudoso'];
 const hechos = JSON.parse(readFileSync(new URL('../public/datos/hechos.json', import.meta.url), 'utf8'));
+const esWikipedia = f => { try { const u = new URL(f); return u.protocol === 'https:' && /(^|\.)wikipedia\.org$/.test(u.hostname); } catch { return false; } };
+let sinFuente = 0;
 const errores = [], ids = new Set(), textos = new Set(), cuenta = {}, estados = {};
 
 for (const h of hechos) {
@@ -23,6 +25,8 @@ for (const h of hechos) {
   if (!String(h.lugar ?? '').trim()) mal('falta el lugar');
   const palabras = String(h.resumen ?? '').trim().split(/\s+/).filter(Boolean).length;
   if (!palabras || palabras > 50) mal(`resumen de ${palabras} palabras (van de 1 a 50)`);
+  if (h.fuente !== undefined && !esWikipedia(h.fuente)) mal('la fuente no es una dirección https de wikipedia.org');
+  if (h.estado === 'verificado' && !h.fuente) sinFuente++;
   ids.add(h.id); textos.add(t);
   estados[h.estado] = (estados[h.estado] || 0) + 1;
   if (h.estado !== 'dudoso') (cuenta[eraDe(h.anio)] ??= Object.fromEntries(REGIONES.map(r => [r, 0])))[h.region]++;
@@ -33,4 +37,7 @@ for (const [era, cupos] of Object.entries(REPARTO)) if (era !== 'toda')
 console.table(cuenta);
 console.log(`${hechos.length} hechos`, estados);
 if (errores.length) { console.error(errores.join('\n')); process.exit(1); }
+if (sinFuente) console.log(`Aviso: ${sinFuente} hechos verificados sin fuente`);
+const { homepage } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+if (/tu-subdominio/.test(homepage)) console.log('Aviso: falta poner la dirección real en "homepage" de package.json');
 console.log('Formato correcto');

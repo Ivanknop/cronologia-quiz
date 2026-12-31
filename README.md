@@ -1,4 +1,4 @@
-# Cronología universal
+# Cronología Quiz
 
 Juego web para ordenar hechos históricos en una línea del tiempo.
 
@@ -6,13 +6,10 @@ Juego web para ordenar hechos históricos en una línea del tiempo.
 
 Hace falta Docker, VS Code con la extensión Dev Containers, y Git.
 
-1. Descomprimí la carpeta y creá el repositorio:
+1. Cloná el repositorio:
 
    ```bash
-   cd cronologia-universal
-   git init -b main
-   git add .
-   git commit -m "Primera versión de Cronología universal"
+   git clone git@github.com:Ivanknop/cronologia-quiz.git
    ```
 
 2. Abrí la carpeta en VS Code y elegí **Dev Containers: Reopen in Container**. La primera vez tarda, porque baja la imagen. Al final corre solo la validación y las pruebas.
@@ -29,13 +26,6 @@ Hace falta Docker, VS Code con la extensión Dev Containers, y Git.
    npm run dev
    ```
 
-Para subirlo a GitHub desde el contenedor (crea un repositorio privado):
-
-```bash
-gh auth login
-gh repo create cronologia-universal --private --source=. --push
-```
-
 ## Validar las fechas
 
 De los 444 hechos iniciales, 443 están en `verificado`: sus fechas se cotejaron con Wikipedia. Queda en `borrador` el 36 (Uruk), porque la fuente no fija el año. Los resúmenes no pasaron por ese cotejo completo.
@@ -49,8 +39,32 @@ Para los hechos nuevos:
 
 Claude Code puede hacer los pasos 2 y 3 y dejarte solo las dudas.
 
+La dirección del artículo que respalda cada fecha va en el campo `fuente`. `npm run validar` avisa cuántos verificados todavía no la tienen.
+
 ## Publicar
 
-Es un sitio estático: alcanza con subir la carpeta `public/` a cualquier hosting. `npm run empaquetar` arma además una versión en un solo archivo HTML.
+El juego se publica como sitio estático en Cloudflare Workers.
+
+1. La primera vez, ingresá a tu cuenta: `npx wrangler@4 login`.
+2. Poné tu dirección en `homepage`, en `package.json`, sin barra final. Es `https://cronologia-quiz.TU-SUBDOMINIO.workers.dev`; el subdominio figura en el panel de Cloudflare, en Workers.
+3. Corré `npm run direccion`, que la copia a `index.html` para la vista previa al compartir.
+4. Corré `npm run publicar`: valida, prueba y publica.
+
+### Pasar a cronologia.knopgames.com.ar
+
+1. El dominio `knopgames.com.ar` tiene que estar activo en la misma cuenta de Cloudflare.
+2. En `wrangler.jsonc`, descomentá la línea `routes`.
+3. Cambiá `homepage` por `https://cronologia.knopgames.com.ar` y corré `npm run direccion` y `npm run publicar`.
+
+Los récords se guardan en el navegador y quedan atados a la dirección: al cambiarla, cada jugador empieza de cero.
+
+### En un solo archivo
+
+ `npm run empaquetar` arma `dist/cronologia.html`, que se abre sin servidor.
+
+## Créditos
+
+- Fondos generados con Gemini.
+- Música original.
 
 Las reglas del juego y el formato de los datos están en [CLAUDE.md](CLAUDE.md).

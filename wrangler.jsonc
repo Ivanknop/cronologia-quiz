@@ -1,0 +1,8 @@
+{
+  "name": "cronologia-quiz",
+  "compatibility_date": "2026-12-31",
+  "assets": { "directory": "./public" },
+  "workers_dev": true
+  // Al pasar al dominio propio, agregá una coma arriba y descomentá:
+  // "routes": [{ "pattern": "cronologia.knopgames.com.ar", "custom_domain": true }]
+}

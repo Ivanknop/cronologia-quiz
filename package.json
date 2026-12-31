@@ -1,7 +1,8 @@
 {
-  "name": "cronologia-universal",
+  "name": "cronologia-quiz",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://cronologia-quiz.tu-subdominio.workers.dev",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
@@ -9,6 +10,8 @@
     "validar": "node herramientas/validar.mjs",
     "cotejar": "node herramientas/cotejar.mjs",
     "test": "node --test \"pruebas/*.test.mjs\"",
-    "empaquetar": "node herramientas/empaquetar.mjs"
+    "empaquetar": "node herramientas/empaquetar.mjs",
+    "direccion": "node herramientas/direccion.mjs",
+    "publicar": "npm run validar && npm test && npx wrangler@4 deploy"
   }
 }
