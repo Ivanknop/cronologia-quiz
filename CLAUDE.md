@@ -10,7 +10,7 @@ Juego web en español: se arrastran hechos históricos hasta dejarlos en orden c
 - `npm run cotejar -- 50`: compara borradores con Wikidata y escribe `informes/cotejo.csv`
 - `npm run empaquetar`: todo en un único HTML, en `dist/`
 - `npm run direccion`: copia a `index.html` la dirección pública de `homepage` (`package.json`)
-- `npm run publicar`: valida, prueba y publica en Cloudflare. Lo corre Iván
+- `npm run publicar`: copia la dirección, valida, prueba y publica en Cloudflare; se detiene si `homepage` es la provisoria. Lo corre Iván
 
 Después de tocar datos, corré `validar`. Después de tocar reglas, `npm test`.
 
@@ -33,8 +33,8 @@ Después de tocar datos, corré `validar`. Después de tocar reglas, `npm test`.
 - Las marcas valen por hecho y lugar: al mover una ficha solo se muestra lo que ya se reveló. No agregues nada que dé información de más.
 - Reparto cada 10 hechos: 2 de Argentina, 2 de Latinoamérica, 4 de Europa y EEUU, 2 del resto. Las épocas sin hechos argentinos suficientes tienen su propio reparto en `REPARTO`.
 - Va de las primeras ciudades (3500 a. C.) a hoy. No incluye prehistoria.
-- Estética: fichas de papel sobre una biblioteca antigua de fondo (`biblioteca.jpg` en vertical, `alejandria.jpg` en apaisado), con un velo ámbar cálido; cuero en barras y botones, filetes dorados y tipografía de libro antiguo.
-- Color por ámbito, solo en el bloque del ícono: Mundo azul (`EU_NA` y `RESTO`), Latinoamérica ocre, Argentina celeste. Lo calcula `ambito()` en `logica.js` a partir de `region`. Verde y rojo están reservados para bien y mal, que van en el borde de la ficha y siempre con ✓ o ✗.
+- Estética: las fichas son libros acostados, vistos por el lomo (cuero, nervios con filete dorado, esquinas casi rectas, título siempre horizontal en una etiqueta de papel, ícono a la izquierda y rayas para arrastrar a la derecha), sobre una biblioteca antigua de fondo (`biblioteca.jpg` en vertical, `alejandria.jpg` en apaisado), con un velo ámbar cálido; cuero en barras y botones, filetes dorados y tipografía de libro antiguo.
+- Color por ámbito, en el cuero de toda la ficha y en la leyenda: Mundo azul (`EU_NA` y `RESTO`), Latinoamérica ocre, Argentina celeste. Lo calcula `ambito()` en `logica.js` a partir de `region` y va como clase de la ficha (`mundo`, `latam`, `ar`), que define `--cuero` y `--grabado`. Verde y rojo están reservados para bien y mal, que van en un borde de 3 px alrededor de la ficha y siempre con el texto ✓ o ✗. El foco del teclado es dorado.
 - La música suena en bucle solo durante la partida, arranca con el toque en Comenzar y se apaga con ♪; el juego recuerda la elección.
 - Interfaz en voseo rioplatense.
 - Tiene que poder jugarse con el dedo en un celular de 360 px de ancho.

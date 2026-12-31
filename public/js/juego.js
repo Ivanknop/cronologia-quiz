@@ -47,7 +47,7 @@ function lista(ids){
     const am=ambito(h.region),nombre=esc(h.texto)+'. '+AMBITOS[am];
     const papel=fin?`role="group" aria-label="${nombre}"`:fijo?`role="group" aria-label="${nombre}. En su lugar"`:`tabindex="0" role="button" aria-label="${nombre}. Flechas arriba y abajo para moverlo"`;
     const cola=fin?`<span class="fecha">${fecha(h)}<button class="mas" type="button" aria-expanded="false">Ver más</button></span><div class="detalle" hidden><b>${esc(h.lugar)}</b><p>${esc(h.resumen)}</p>${h.fuente?`<a href="${esc(h.fuente)}" target="_blank" rel="noopener">Fuente</a>`:''}</div>`:fijo?'':'<i class="asa"></i>';
-    return`<li data-id="${id}" class="${m===null?'':m?'ok':'no'}"><div class="ficha" ${papel}><span class="icono ${am}"><svg viewBox="0 0 30 30" aria-hidden="true">${ICONOS[h.categoria]}</svg></span><div>${esc(h.texto)}<span class="marca">${nota}</span></div>${cola}</div></li>`}).join('');
+    return`<li data-id="${id}" class="${m===null?'':m?'ok':'no'}"><div class="ficha ${am}" ${papel}><span class="icono"><svg viewBox="0 0 30 30" aria-hidden="true">${ICONOS[h.categoria]}</svg></span><div class="etiqueta">${esc(h.texto)}<span class="marca">${nota}</span></div>${cola}</div></li>`}).join('');
 }
 function pintar(){
   const p=S.fase==='portada',fin=S.fase==='fin';

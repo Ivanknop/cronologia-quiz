@@ -2,7 +2,7 @@
   "name": "cronologia-quiz",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://cronologia-quiz.tu-subdominio.workers.dev",
+  "homepage": "https://cronologia-quiz.ivan-knopoff.workers.dev",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
@@ -12,6 +12,6 @@
     "test": "node --test \"pruebas/*.test.mjs\"",
     "empaquetar": "node herramientas/empaquetar.mjs",
     "direccion": "node herramientas/direccion.mjs",
-    "publicar": "npm run validar && npm test && npx wrangler@4 deploy"
+    "publicar": "npm run direccion && npm run validar && npm test && npx wrangler@4 deploy"
   }
 }
