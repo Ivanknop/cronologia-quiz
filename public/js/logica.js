@@ -112,10 +112,8 @@ export function puntuar(hs, segundos, valores, pistas = 0) {
 // Dirección para compartir. Vacía, se usa la de la página donde se está jugando
 export const ENLACE = '';
 
-// `primeros`: cuántos acertó en el primer análisis
-export function textoCompartir({ primeros, n, segundos, pistas = 0, enlace = '' }) {
-  const ayuda = pistas ? ` con ${pistas} ${pistas === 1 ? 'pista' : 'pistas'}` : '';
-  return `Cronología Quiz: acerté ${primeros} de ${n} al primer intento ${primeros === n ? '' : 'y terminé '}en ${mmss(segundos)}${ayuda}. ¿Podés superarme?`
+export function textoCompartir({ puntos, segundos, enlace = '' }) {
+  return `Cronología Quiz: hice ${puntos.toLocaleString('es-AR')} ${puntos === 1 ? 'punto' : 'puntos'} en ${mmss(segundos)}. ¿Podés superarme?`
     + (enlace && ' Jugá acá: ' + enlace);
 }
 

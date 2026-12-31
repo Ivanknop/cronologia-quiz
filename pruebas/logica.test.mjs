@@ -65,12 +65,9 @@ test('la página usa la dirección de package.json', () => {
 });
 test('textos', () => {
   assert.equal(fecha({ anio: -2560, margen: 30 }), 'c. 2560 a. C.');
-  const r = { primeros: 7, n: 10, segundos: 92 };
-  assert.equal(textoCompartir(r), 'Cronología Quiz: acerté 7 de 10 al primer intento y terminé en 1:32. ¿Podés superarme?');
-  assert.equal(textoCompartir({ ...r, pistas: 2 }), 'Cronología Quiz: acerté 7 de 10 al primer intento y terminé en 1:32 con 2 pistas. ¿Podés superarme?');
-  assert.equal(textoCompartir({ ...r, pistas: 1 }), 'Cronología Quiz: acerté 7 de 10 al primer intento y terminé en 1:32 con 1 pista. ¿Podés superarme?');
-  assert.equal(textoCompartir({ primeros: 10, n: 10, segundos: 58 }), 'Cronología Quiz: acerté 10 de 10 al primer intento en 0:58. ¿Podés superarme?');
-  assert.ok(textoCompartir({ ...r, enlace: 'https://x.org/' }).endsWith('¿Podés superarme? Jugá acá: https://x.org/'));
+  assert.equal(textoCompartir({ puntos: 1161, segundos: 92 }), 'Cronología Quiz: hice 1.161 puntos en 1:32. ¿Podés superarme?');
+  assert.equal(textoCompartir({ puntos: 0, segundos: 58 }), 'Cronología Quiz: hice 0 puntos en 0:58. ¿Podés superarme?');
+  assert.ok(textoCompartir({ puntos: 1161, segundos: 92, enlace: 'https://x.org/' }).endsWith('¿Podés superarme? Jugá acá: https://x.org/'));
 });
 test('fechas de Wikidata', () => {
   assert.equal(anioDe({ time: '+1816-07-09T00:00:00Z', precision: 11 }), 1816);

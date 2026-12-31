@@ -91,7 +91,7 @@ function sincronizar(){ // lee el orden del DOM y repinta solo las marcas que si
 async function compartir(b){
   const enClaude=!!window.claude,local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const enlace=local?'':ENLACE||(!enClaude&&/^https?:$/.test(location.protocol)?location.origin+location.pathname:'');
-  const texto=textoCompartir({primeros:S.primeros,n:S.n,segundos:S.tiempo,pistas:S.pistas,enlace});
+  const texto=textoCompartir({puntos:S.res.total,segundos:S.tiempo,enlace});
   if(!enClaude&&navigator.share&&matchMedia('(pointer:coarse)').matches){
     try{await navigator.share({text:texto});return}catch(e){if(e.name==='AbortError')return}
   }
