@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Cronología Quiz</title>
+<meta name="claude:search" content="Juego de historia en español: el jugador arrastra hechos históricos sobre una línea del tiempo hasta dejarlos en orden cronológico. Se elige la época y se ordenan diez hechos; un primer análisis gratis marca aciertos y errores, después se puede pedir pista a cambio de segundos, y el análisis final da un puntaje por orden y tiempo. Tiene el aspecto de una enciclopedia ilustrada del siglo XIX. Quiz de línea de tiempo, trivia de historia.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head><body>
+
+<main id="portada" class="hoja"><div class="marco">
+<h1>Cronología Quiz</h1>
+<p class="sub">Ordena los hechos más importantes de la Historia de la Humanidad</p>
+<svg class="lamina" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Grabado con una pirámide, un templo griego, una pirámide escalonada, una catedral y una locomotora">
+<defs>
+<pattern id="a" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6" stroke="#1c1610" stroke-width=".8"/></pattern>
+<pattern id="b" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><path d="M0 2h4" stroke="#1c1610" stroke-width="1.5"/></pattern>
+<pattern id="c" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 2.5h5" stroke="#1c1610" stroke-width=".8"/></pattern>
+<pattern id="d" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M2 0v4" stroke="#1c1610" stroke-width="1.3"/></pattern>
+<radialGradient id="g"><stop offset=".3" stop-color="#f4ecd8"/><stop offset="1" stop-color="#f4ecd8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="300" fill="#f4ecd8"/><rect width="800" height="232" fill="url(#a)"/>
+<circle cx="400" cy="150" r="230" fill="url(#g)"/><g id="rayos" stroke="#1c1610" stroke-width="1"></g>
+<circle cx="400" cy="150" r="46" fill="#f4ecd8" stroke="#1c1610" stroke-width="2"/>
+<g fill="#f4ecd8" stroke="#1c1610" stroke-width="2" stroke-linejoin="round">
+<path d="M0 214q70-22 150-8t200-4 220 2 230-4v40H0z" fill="#f4ecd8"/><path d="M0 214q70-22 150-8t200-4 220 2 230-4v40H0z" fill="url(#c)" stroke="none"/>
+<path d="M20 236 128 84l112 152z"/><path d="M128 84 240 236h-78z" fill="url(#b)"/><path d="M105 116h38M84 146h66M62 176h94M41 206h118" stroke-width=".8"/>
+<path d="M330 236v-18h20v-18h20v-18h20v-18h20v-16h44v16h20v18h20v18h20v18h20v18z"/><path d="M454 148v16h20v18h20v18h20v18h20v18h-70l-20-88z" fill="url(#b)"/><path d="M420 236l6-88h14l6 88z"/><path d="M421 222h24M422 208h22M423 194h20M424 180h18M425 164h16" stroke-width="1"/>
+<path d="M578 236V120l14-52 14 52v30h36v-30l14-52 14 52v116z"/><path d="M592 68l14 52v116h-10zM656 68l14 52v116h-12z" fill="url(#d)"/><circle cx="624" cy="172" r="12"/><path d="M624 160v24M612 172h24M616 164l16 16M632 164l-16 16" stroke-width="1"/><path d="M612 236v-22q12-22 24 0v22z" fill="#1c1610"/><path d="M606 150l18-22 18 22z"/><path d="M588 140h8v24h-8zM652 140h8v24h-8z" fill="#1c1610"/>
+<path d="M180 262v-10h170v10zM190 252v-8h150v8z"/><path d="M186 166l79-34 79 34z"/><path d="M206 163l59-24 59 24z" fill="url(#c)"/><path d="M186 166h158v12H186z"/>
+</g>
+<g id="cols" fill="#f4ecd8" stroke="#1c1610" stroke-width="1.6"></g>
+<path d="M0 262q200-10 400-2t400-2v42H0z" fill="#f4ecd8" stroke="#1c1610" stroke-width="2"/><path d="M0 272q200-10 400-2t400-2v32H0z" fill="url(#c)"/>
+<g fill="#f4ecd8" stroke="#1c1610" stroke-width="2"><path d="M470 284h320M470 290h320"/>
+<path d="M534 236h120v32H534z"/><path d="M534 254h120v14H534z" fill="url(#b)"/><path d="M654 212h52v56h-52zM648 206h64v7h-64z"/><path d="M664 220h30v20h-30z" fill="#1c1610"/><path d="M548 236l-4-30h22l-4 30z" fill="#1c1610"/><path d="M590 236q0-14 11-14t11 14zM628 236v-10h10v10z"/><path d="M534 268l-22 14h30z" fill="url(#d)"/><path d="M718 236h62v32h-62z" fill="url(#d)"/><circle cx="556" cy="274" r="9"/><circle cx="584" cy="274" r="9"/><circle cx="624" cy="268" r="16"/><circle cx="662" cy="268" r="16"/><circle cx="734" cy="274" r="9"/><circle cx="764" cy="274" r="9"/><path d="M624 252v32M608 268h32M662 252v32M646 268h32M584 274h78" stroke-width="1.5"/>
+<path d="M556 202q-8-14 6-20 2-16 22-12 12-14 28-2 20-4 20 10 14 6 2 14-14 8-26 0-14 10-26 2-10 10-26 8z"/><path d="M566 196q10 4 18-4M594 192q10 4 18-6M580 178q6-6 14-2" fill="none" stroke-width="1"/></g>
+</svg>
+<div class="sala" role="img" aria-label="Sala de una biblioteca antigua, con un ventanal y estanterías de libros"></div>
+<form id="ajustes">
+<fieldset><legend>Elige en qué época jugar</legend><div class="ops" id="epocas"></div></fieldset>
+<button class="boton" id="comenzar">Comenzar</button>
+<p id="record"></p>
+</form>
+<details class="reglas"><summary>Cómo se juega</summary><div>
+<p><b>El orden.</b> Arrastrá cada hecho a su lugar: arriba el más antiguo, abajo el más reciente. Nada se evalúa hasta que toques <i>Analizar</i>.</p>
+<p><b>Dos análisis.</b> El primero es gratis: lo que está en su lugar queda en verde y fijo, y lo que no, en rojo para que lo corrijas. El segundo es el definitivo.</p>
+<p><b>La pista.</b> Se habilita después del primer análisis. Vuelve a señalar qué está en su lugar y qué no, y cada una suma 10 segundos.</p>
+<p><b>El puntaje.</b> Cada hecho acertado en el primer análisis vale 100; después, 75, o 50 si ya usaste una pista. Además hay 600 puntos por tiempo: perdés 5 por segundo y cobrás según tus aciertos, así que con 8 de 10 te llevás el 80 %.</p>
+<p><b>Para saber más.</b> Al terminar, tocá cualquier hecho y vas a ver dónde ocurrió y un breve resumen.</p>
+<p><b>Las fechas.</b> Están cotejadas con Wikipedia. Las que llevan "c." son aproximadas.</p>
+</div></details></div></main>
+
+<div id="mesa" hidden>
+<header id="barra"><div class="hoja"><b id="titulo"></b><span id="reloj" role="timer">0:00</span><button id="sonido" type="button" aria-label="Música" title="Música">♪</button><button id="salir" type="button">Portada</button></div></header>
+<main id="juego" class="hoja">
+<section id="dictamen" hidden aria-live="polite"></section>
+<p id="aviso" role="status" hidden></p>
+<button id="ver" class="boton claro" type="button" hidden></button>
+<p id="leer" hidden>Tocá un hecho para ver el lugar y un resumen</p>
+<div class="extremo">Más antiguo</div><ol id="linea"></ol><div class="extremo">Más reciente</div>
+</main>
+<footer id="pie"><div class="hoja"><button id="pista" class="boton claro" type="button">Pista</button><button id="analizar" class="boton" type="button">Analizar</button></div></footer>
+</div>
+
+<dialog id="salida" aria-labelledby="salida-titulo"><h2 id="salida-titulo">¿Abandonar la partida?</h2><p>Se pierde el orden que armaste y vas a tener que empezar otra. El reloj sigue corriendo.</p><div><button id="seguir" class="boton" type="button" autofocus>Seguir jugando</button><button id="abandonar" class="boton claro" type="button">Abandonar</button></div></dialog>
+<audio id="musica" src="medios/musica.mp3" loop preload="none"></audio>
+<script type="module" src="js/juego.js"></script></body></html>

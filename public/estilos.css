@@ -1,0 +1,131 @@
+:root{--biblioteca:url(medios/biblioteca.jpg);--papel:#e9dfc5;--hoja:#f4ecd8;--tinta:#1c1610;--suave:#5b4e3b;--rojo:#8f1a12;--verde:#17382c;--oro:#e2c67e;--bien:#24573d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--papel);color:var(--tinta);font:17px/1.45 "Old Standard TT","Old Standard",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Abril Fatface","Didot","Bodoni MT",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:0}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+[hidden]{display:none!important}
+.hoja{max-width:760px;margin:0 auto;padding:0 16px}
+.boton{background:var(--rojo);color:#fff6e2;border:0;box-shadow:inset 0 0 0 3px var(--rojo),inset 0 0 0 4px #f0d9b0;padding:10px 22px;font-size:19px;font-weight:700}
+.boton.claro{background:var(--hoja);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta),inset 0 0 0 3px var(--hoja),inset 0 0 0 4px var(--tinta)}
+.boton:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#portada{padding-block:16px 40px}
+.marco{border:3px double var(--tinta);outline:1px solid var(--tinta);outline-offset:4px;margin:4px;background:var(--hoja);text-align:center;padding:22px clamp(14px,4vw,40px) 28px}
+.marco h1{font-size:clamp(38px,10vw,60px);color:var(--rojo)}
+.marco .sub{font-style:italic;font-size:18px;margin:8px auto 14px;max-width:32em}
+.marco svg.lamina{display:block;width:100%;height:auto;border-block:1px solid var(--tinta);margin-bottom:18px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-size:19px;font-weight:700;margin:0 auto 8px;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ops span{display:block;border:1px solid var(--tinta);padding:6px 14px;min-height:46px;line-height:1.15;font-weight:700}
+.ops small{display:block;font-weight:400;font-size:14px;color:var(--suave)}
+.ops input:checked+span{background:var(--verde);color:var(--oro);border-color:var(--verde)}
+.ops input:checked+span small{color:#f1e4c0}
+.ops input:focus-visible+span{outline:3px solid var(--rojo);outline-offset:2px}
+#record{margin:12px 0 0;font-style:italic;min-height:1.45em}
+.reglas{text-align:left;border-top:1px solid var(--tinta);margin-top:18px}
+.reglas summary{cursor:pointer;font-weight:700;text-align:center;padding:10px 0;min-height:44px}
+.reglas div{columns:2 260px;column-gap:28px;column-rule:1px solid var(--tinta)}
+.reglas p{margin:0 0 8px;break-inside:avoid}
+#barra{position:sticky;top:0;z-index:5;background:var(--verde);color:var(--oro);border-bottom:3px double var(--oro)}
+#barra .hoja{display:flex;align-items:center;gap:12px;min-height:54px}
+#barra b{flex:1;font-size:17px;line-height:1.15}
+#reloj{font:400 27px/1 "Abril Fatface",Georgia,serif;font-variant-numeric:tabular-nums}
+#barra button{background:none;border:1px solid var(--oro);padding:4px 12px;font-size:16px}
+#sonido{width:44px}#sonido[aria-pressed=false]{opacity:.6;text-decoration:line-through}
+#juego{padding-block:14px 110px}
+.extremo{display:flex;align-items:center;gap:10px;font-style:italic;margin:2px 0}
+.extremo::before,.extremo::after{content:"";flex:1;border-top:1px solid var(--tinta)}
+#linea{list-style:none;margin:0;padding:6px 0;counter-reset:n;position:relative}
+#linea::before{content:"";position:absolute;left:24px;top:0;bottom:0;border-left:5px double var(--tinta)}
+#linea li{counter-increment:n;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;padding:4px 0;position:relative}
+#linea li::before{content:counter(n,upper-roman);justify-self:start;width:52px;text-align:center;background:var(--papel);font-weight:700;font-size:17px;padding:3px 0;z-index:1}
+.ficha{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;margin-left:8px;background:var(--hoja);border:1px solid var(--tinta);box-shadow:inset 0 0 0 2px var(--hoja),inset 0 0 0 3px #1c161055;padding:8px 10px;min-height:52px;line-height:1.2;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.ficha svg{width:30px;height:30px;fill:none;stroke:var(--tinta);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.asa{touch-action:none;width:40px;align-self:stretch;min-height:36px;margin:-8px -10px -8px 0;background:repeating-linear-gradient(var(--suave) 0 1px,transparent 1px 5px) center/18px 21px no-repeat}
+.ficha .marca{display:none}
+.lev{z-index:3}.lev .ficha{cursor:grabbing;box-shadow:0 8px 18px #1c161066;background:#fffaf0}
+.ok .ficha{border-color:var(--bien);box-shadow:inset 6px 0 0 var(--bien)}.no .ficha{border-color:var(--rojo);box-shadow:inset 6px 0 0 var(--rojo)}
+.ok .marca,.no .marca{display:block;font-weight:700;font-size:15px}.ok .marca{color:var(--bien)}.no .marca{color:var(--rojo)}
+#linea:not(.fin) .ok .ficha{cursor:default;background:#e6e8cf}
+.fin .ficha{cursor:pointer;-webkit-tap-highlight-color:transparent}.fin .asa{display:none}
+.fecha{font:400 19px/1.1 "Abril Fatface",Georgia,serif;text-align:right;max-width:6.2em}
+#pie{position:fixed;inset:auto 0 0;z-index:5;background:var(--papel);border-top:3px double var(--tinta);padding:10px 0 max(10px,env(safe-area-inset-bottom,0px))}
+#pie .hoja{display:flex;gap:10px}#pie .boton{flex:1;padding-inline:8px}
+#dictamen{background:var(--hoja);border:3px double var(--tinta);text-align:center;padding:18px 14px;margin-bottom:14px}
+#dictamen h2{font-size:26px}
+#puntos{font:400 clamp(56px,18vw,84px)/1 "Abril Fatface",Georgia,serif;color:var(--rojo);margin:6px 0}
+#dictamen dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0;border-top:1px solid var(--tinta);padding-top:10px}
+#dictamen dt{font-size:15px;color:var(--suave)}#dictamen dd{margin:0;font-size:23px;font-weight:700}
+#dictamen p{margin:8px 0 0;font-style:italic}
+#aviso{margin:0 0 10px;text-align:center;font-weight:700;font-size:18px}
+#ver{display:block;margin:0 auto 12px}
+#dictamen .boton{margin-top:14px}
+#copia{width:100%;margin-top:10px;font:16px/1.4 inherit;padding:8px;border:1px solid var(--tinta);background:#fffaf0;color:inherit}
+
+/* Fondos: biblioteca en vertical, Alejandría en apaisado; el velo ámbar da calidez y sostiene la lectura */
+body{background:#2a1d12;-webkit-tap-highlight-color:#e2c67e55}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#6b340d40,#3d1c0673),var(--biblioteca) center/cover}
+@media (min-aspect-ratio:1/1){body::before{background-image:linear-gradient(#6b340d40,#3d1c0673),url(medios/alejandria.jpg)}}
+/* Cuero de encuadernación, teñido con el color de cada pieza */
+#barra,#pie,.boton:not(.claro),.ops input:checked+span{background-image:url(medios/cuero.jpg);background-size:180px;background-blend-mode:multiply}
+#pie{background-color:var(--verde);border-top-color:var(--oro)}
+#pie .boton:disabled{opacity:1;color:var(--suave);background:#cbbf9f}
+.extremo{color:#fff6e2;font-weight:700;text-shadow:0 0 3px #000,0 1px 6px #000,0 0 12px #000}
+.sala{display:none}
+.ficha,.marco,#dictamen{box-shadow:0 3px 10px #2a120566}
+.ficha:not(:focus-visible){outline:1px solid #1c161033;outline-offset:-4px}
+.extremo::before,.extremo::after{border-color:var(--oro)}
+#linea::before{border-color:var(--oro)}
+#linea li::before{border:1px solid var(--tinta)}
+#aviso{background:var(--hoja);border:3px double var(--tinta);padding:8px 12px}
+
+#leer{margin:0 0 8px;text-align:center;font-style:italic;color:#fff6e2;text-shadow:0 0 3px #000,0 1px 6px #000,0 0 12px #000}
+.fecha::after{content:"Ver más";display:block;font:italic 14px/1.3 "Old Standard TT",Georgia,serif;color:var(--suave);text-decoration:underline}
+[aria-expanded=true] .fecha::after{content:"Cerrar"}
+.detalle{grid-column:1/-1;border-top:1px solid var(--tinta);padding:8px 2px 4px;line-height:1.35;user-select:text;-webkit-user-select:text}
+.detalle b{color:var(--rojo)}
+.detalle p{margin:4px 0 0}
+#salida{width:min(400px,calc(100vw - 32px));background:var(--hoja);color:var(--tinta);border:3px double var(--tinta);padding:18px 16px;text-align:center;box-shadow:0 8px 30px #1c1610aa}
+#salida::backdrop{background:#2a1205a6}
+#salida h2{font-size:25px;color:var(--rojo)}
+#salida p{margin:10px 0 16px}
+#salida div{display:grid;gap:10px}
+
+/* Celular: que Comenzar entre en la primera pantalla y que la ficha deje lugar al texto */
+@media (max-width:520px){
+.hoja{padding-inline:10px}
+#portada{padding-block:6px 24px}
+.marco{padding:12px 10px 14px}
+.marco h1{font-size:clamp(29px,9vw,40px)}
+.marco .sub{font-size:15px;line-height:1.25;margin:4px auto 8px}
+.marco svg.lamina{display:none}
+.sala{display:block;height:168px;margin-bottom:8px;border:1px solid var(--tinta);background:linear-gradient(#ffb54a1f,#ffb54a1f),var(--biblioteca) 50% 57%/cover}
+fieldset{margin-bottom:10px}
+legend{font-size:16px;margin-bottom:4px}
+.ops{gap:6px}
+#epocas{display:grid;grid-template-columns:1fr 1fr}
+#epocas label:first-child{grid-column:1/-1}
+.ops span{padding:5px 1px;min-height:44px;height:100%;font-size:clamp(13px,4.2vw,16px)}
+.boton{font-size:18px}
+#comenzar{width:100%}
+#record{margin-top:6px;font-size:15px}
+.reglas{margin-top:6px}
+#barra .hoja{gap:8px}
+#barra b{font-size:15px}
+#reloj{font-size:23px}
+#barra button{padding:4px 9px;font-size:15px}
+#juego{padding-block:8px 96px}
+.extremo{font-size:15px}
+#linea{padding:3px 0}
+#linea::before{left:16px}
+#linea li{grid-template-columns:37px minmax(0,1fr);padding:3px 0}
+#linea li::before{width:37px;font-size:12px;letter-spacing:-.4px}
+.ficha{grid-template-columns:22px minmax(0,1fr) auto;gap:7px;margin-left:4px;padding:5px 8px;min-height:46px;font-size:16px;line-height:1.15}
+.ficha svg{width:22px;height:22px}
+.asa{margin:-5px -8px -5px 0}
+.fecha{font-size:16px}
+}

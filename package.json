@@ -1,0 +1,14 @@
+{
+  "name": "cronologia-universal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node herramientas/servir.mjs",
+    "validar": "node herramientas/validar.mjs",
+    "cotejar": "node herramientas/cotejar.mjs",
+    "test": "node --test \"pruebas/*.test.mjs\"",
+    "empaquetar": "node herramientas/empaquetar.mjs"
+  }
+}
