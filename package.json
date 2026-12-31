@@ -11,6 +11,7 @@
     "cotejar": "node herramientas/cotejar.mjs",
     "test": "node --test \"pruebas/*.test.mjs\"",
     "empaquetar": "node herramientas/empaquetar.mjs",
+    "uso": "node herramientas/uso.mjs",
     "direccion": "node herramientas/direccion.mjs",
     "publicar": "npm run direccion && npm run validar && npm test && npx wrangler@4 deploy"
   }

@@ -49,6 +49,28 @@ El juego se publica como sitio estático en Cloudflare Workers.
 2. Poné tu dirección en `homepage`, en `package.json`, sin barra final. Es `https://cronologia-quiz.TU-SUBDOMINIO.workers.dev`; el subdominio figura en el panel de Cloudflare, en Workers.
 3. Corré `npm run publicar`: copia la dirección a `index.html` para la vista previa al compartir, valida, prueba y publica. Si `homepage` todavía dice `tu-subdominio`, se detiene y avisa.
 
+### Registro de uso
+
+Se guardan sumas por día en una base D1 de tu cuenta de Cloudflare. Se crea una sola vez:
+
+```bash
+npx wrangler@4 d1 create cronologia
+```
+
+Copiá el `database_id` que muestra en `wrangler.jsonc`, sin aceptar que lo agregue solo, y creá la tabla:
+
+```bash
+npx wrangler@4 d1 migrations apply cronologia --remote
+```
+
+`npm run uso` muestra los números:
+
+- **personas nuevas**: navegadores que entraron por primera vez. Quien juega en el celular y en la computadora cuenta dos veces.
+- **visitas**: navegadores que entraron cada día.
+- **partidas** y **terminadas**.
+
+La base no depende de la dirección: al cambiar de dominio sigue sumando, y cada dirección se ve por separado.
+
 ### Pasar a cronologia.knopgames.com.ar
 
 1. El dominio `knopgames.com.ar` tiene que estar activo en la misma cuenta de Cloudflare.

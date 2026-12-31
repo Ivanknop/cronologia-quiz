@@ -1,6 +1,6 @@
 # Cronología Quiz
 
-Juego web en español: se arrastran hechos históricos hasta dejarlos en orden cronológico. Es estático, sin backend, sin dependencias y sin paso de compilación.
+Juego web en español: se arrastran hechos históricos hasta dejarlos en orden cronológico. Es estático, sin dependencias y sin paso de compilación. Lo único que corre en el servidor es el contador de uso.
 
 ## Comandos
 
@@ -10,6 +10,7 @@ Juego web en español: se arrastran hechos históricos hasta dejarlos en orden c
 - `npm run cotejar -- 50`: compara borradores con Wikidata y escribe `informes/cotejo.csv`
 - `npm run empaquetar`: todo en un único HTML, en `dist/`
 - `npm run direccion`: copia a `index.html` la dirección pública de `homepage` (`package.json`)
+- `npm run uso`: personas, visitas y partidas registradas en Cloudflare. Pide haber hecho `npx wrangler@4 login`
 - `npm run publicar`: copia la dirección, valida, prueba y publica en Cloudflare; se detiene si `homepage` es la provisoria. Lo corre Iván
 
 Después de tocar datos, corré `validar`. Después de tocar reglas, `npm test`.
@@ -20,7 +21,8 @@ Después de tocar datos, corré `validar`. Después de tocar reglas, `npm test`.
 - `public/js/logica.js`: sorteo, repartos y puntaje. Sin acceso a la pantalla.
 - `public/js/juego.js`: pantalla, arrastre y compartir.
 - `public/medios/`: fondos, textura de cuero, música e imagen para compartir.
-- `wrangler.jsonc`: publicación en Cloudflare Workers, solo archivos estáticos.
+- `servidor/`: Worker que atiende `/api/uso` y suma visitas y partidas en la base D1 `cronologia`. Tablas en `migrations/`.
+- `wrangler.jsonc`: publicación en Cloudflare Workers.
 - `herramientas/`: scripts de Node, sin paquetes.
 
 ## Reglas del juego
@@ -36,6 +38,7 @@ Después de tocar datos, corré `validar`. Después de tocar reglas, `npm test`.
 - Estética: las fichas son libros acostados, vistos por el lomo (cuero, nervios con filete dorado, esquinas casi rectas, título siempre horizontal en una etiqueta de papel, ícono a la izquierda y rayas para arrastrar a la derecha), sobre una biblioteca antigua de fondo (`biblioteca.jpg` en vertical, `alejandria.jpg` en apaisado), con un velo ámbar cálido; cuero en barras y botones, filetes dorados y tipografía de libro antiguo.
 - Color por ámbito, en el cuero de toda la ficha y en la leyenda: Mundo azul (`EU_NA` y `RESTO`), Latinoamérica ocre, Argentina celeste. Lo calcula `ambito()` en `logica.js` a partir de `region` y va como clase de la ficha (`mundo`, `latam`, `ar`), que define `--cuero` y `--grabado`. Verde y rojo están reservados para bien y mal, que van en un borde de 3 px alrededor de la ficha y siempre con el texto ✓ o ✗. El foco del teclado es dorado.
 - La música suena en bucle solo durante la partida, arranca con el toque en Comenzar y se apaga con ♪; el juego recuerda la elección.
+- Registro de uso anónimo: solo sumas por día y por dirección. Nunca guardes IP, user-agent, identificadores ni nada que una dos visitas de la misma persona.
 - Interfaz en voseo rioplatense.
 - Tiene que poder jugarse con el dedo en un celular de 360 px de ancho.
 

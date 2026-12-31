@@ -15,6 +15,23 @@ const $=i=>document.getElementById(i),POR=new Map(HECHOS.map(h=>[h.id,h]));
 const deIds=ids=>ids.map(i=>POR.get(i)),esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const guardado=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+// ---- Uso ----
+// Manda solo el nombre del evento; el servidor suma uno al total del día. En localhost, en Claude y en el archivo suelto no manda nada
+const contar=ev=>{if(window.claude||location.protocol!=='https:')return;try{navigator.sendBeacon('/api/uso',ev)}catch{}};
+// "nueva" se cuenta una vez por navegador y "visita", una vez por día. La marca queda en el navegador y no sale de ahí
+{
+  const hoy=new Date().toLocaleDateString('en-CA'),ultima=guardado('crono-visita',null);
+  // Al pasar al dominio propio, la dirección vieja manda para la nueva y avisa si ya era un jugador conocido
+  const oficial=new URL(document.querySelector('meta[property="og:url"]').content).host;
+  const mudado=location.host==='cronologia-quiz.ivan-knopoff.workers.dev'&&oficial!==location.host;
+  if(mudado)location.replace('https://'+oficial+'/'+(ultima?'#conocido':''));
+  else{
+    const conocido=ultima||location.hash==='#conocido';
+    if(location.hash==='#conocido')history.replaceState(null,'',location.pathname);
+    if(ultima!==hoy){guardar('crono-visita',hoy);if(guardado('crono-visita',null)===hoy){contar('visita');if(!conocido)contar('nueva')}}
+  }
+}
 const N=10; // hechos por partida
 let S={fase:'portada',epoca:'toda',n:N},drag=null;
 const records=guardado('crono-records-3',{}),vistos=new Set(guardado('crono-vistos',[]));
@@ -69,12 +86,12 @@ function pintar(){
 const reloj=()=>{if(S.fase!=='portada')$('reloj').textContent=mmss(tiempo())};
 setInterval(reloj,250);
 function nuevaRonda(){const r=sortear(HECHOS,vistos,S.epoca,N);guardar('crono-vistos',[...vistos]);return r.map(h=>h.id)}
-function empezar(){soltar();S={fase:'juego',epoca:S.epoca,n:N,ids:nuevaRonda(),pistas:0,intento:0,sabe:{},valores:{},previo:0,t0:Date.now()};pintar();scrollTo(0,0)}
+function empezar(){soltar();S={fase:'juego',epoca:S.epoca,n:N,ids:nuevaRonda(),pistas:0,intento:0,sabe:{},valores:{},previo:0,t0:Date.now()};contar('inicio');pintar();scrollTo(0,0)}
 function analizar(){soltar();const t=tiempo(),bien=aciertos(deIds(S.ids)).filter(Boolean).length;
   valorar();
   if(!S.intento)S.primeros=bien;
   if(!S.intento&&bien<S.n){S.intento=1;revelar();$('aviso').textContent=bien?`${bien} de ${S.n} en su lugar: ya quedan fijos. Corregí el resto y hacé el análisis final.`:'Ninguno en su lugar todavía. Corregí el orden y hacé el análisis final.';pintar();scrollTo(0,0);return}
-  S.tiempo=t;S.fase='fin';S.vista='mio';S.res=puntuar(deIds(S.ids),t,S.valores,S.pistas);
+  contar('final');S.tiempo=t;S.fase='fin';S.vista='mio';S.res=puntuar(deIds(S.ids),t,S.valores,S.pistas);
   const tot=S.res.total;S.nuevo=tot>(records[clave()]||0);if(S.nuevo){records[clave()]=tot;guardar('crono-records-3',records)}
   pintar();scrollTo(0,0)}
 function sincronizar(){ // lee el orden del DOM y repinta solo las marcas que siguen valiendo

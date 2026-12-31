@@ -1,7 +1,12 @@
 {
   "name": "cronologia-quiz",
   "compatibility_date": "2026-12-31",
-  "assets": { "directory": "./public" },
+  "main": "servidor/index.js",
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  // Base con las sumas de uso. Es de la cuenta, no de la dirección: sigue sirviendo al cambiar de dominio
+  "d1_databases": [{ "binding": "BASE", "database_name": "cronologia", "database_id": "1cec0095-6b39-4b07-b0c5-3ae834187cdf" }],
+  // Sin registros de cada pedido, para no guardar direcciones IP
+  "observability": { "enabled": false },
   "workers_dev": true
   // Al pasar al dominio propio, agregá una coma arriba y descomentá:
   // "routes": [{ "pattern": "cronologia.knopgames.com.ar", "custom_domain": true }]
